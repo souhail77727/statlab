@@ -1,0 +1,105 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+/*
+ * StatLab — "playful neo-brutalism" design system
+ * Inspiration: dark top navigation + lavender canvas (dashboard reference),
+ * bold 2px ink borders, hard offset shadows, lime / violet / teal / coral accents (component-library reference).
+ */
+@theme {
+  --font-sans: "Inter Variable", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Space Grotesk", "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  --color-ink: #121212;
+  --color-canvas: #ecebfd;      /* lavender page background */
+  --color-cream: #fbf8f2;       /* inner panel */
+  --color-lime: #e4f45c;
+  --color-lime-soft: #f4fbc4;
+  --color-teal: #35c6b3;
+  --color-teal-soft: #d4f5ef;
+  --color-coral: #ff6b5b;
+  --color-coral-soft: #ffe1dc;
+  --color-sun: #ffd84d;
+  --color-sun-soft: #fff3c4;
+  --color-lilac: #c9bdff;
+
+  --color-accent-50: #f3f0ff;
+  --color-accent-100: #e8e2ff;
+  --color-accent-200: #d3c8ff;
+  --color-accent-500: #7c5cfa;
+  --color-accent-600: #6a46f0;
+  --color-accent-700: #5532d6;
+  --color-marker: #e4f45c;
+
+  --shadow-nb: 4px 4px 0 0 #121212;
+  --shadow-nb-sm: 2px 2px 0 0 #121212;
+  --shadow-nb-lg: 6px 6px 0 0 #121212;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-canvas text-zinc-800 antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+h1, h2, h3, h4, .font-display { font-family: var(--font-display); letter-spacing: -0.015em; }
+
+/* ── neo-brutalist primitives ── */
+.nb { background: #fff; border: 2px solid var(--color-ink); border-radius: 18px; box-shadow: var(--shadow-nb); }
+.nb-sm { background: #fff; border: 2px solid var(--color-ink); border-radius: 12px; box-shadow: var(--shadow-nb-sm); }
+.nb-flat { border: 2px solid var(--color-ink); border-radius: 12px; }
+.nb-hover { transition: transform .15s ease, box-shadow .15s ease; }
+.nb-hover:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-nb-lg); }
+.nb-press { transition: transform .1s ease, box-shadow .1s ease; }
+.nb-press:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 0 var(--color-ink); }
+
+/* decorative lime blob in card corners (dashboard reference) */
+.blob-corner { position: relative; overflow: hidden; }
+.blob-corner::after {
+  content: ""; position: absolute; right: -38px; bottom: -46px; width: 150px; height: 150px;
+  background: var(--blob, var(--color-lime)); border-radius: 46% 54% 40% 60% / 55% 45% 55% 45%;
+  z-index: 0;
+}
+.blob-corner > * { position: relative; z-index: 1; }
+
+/* striped progress fill (streak card reference) */
+.stripes {
+  background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,.35) 0 4px, transparent 4px 9px);
+}
+
+/* notebook grid paper, used by summaries and formula sheets */
+.paper {
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(to right, rgba(18, 18, 18, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 18, 18, 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+mark, .hl {
+  background: linear-gradient(transparent 45%, var(--color-marker) 45%, var(--color-marker) 92%, transparent 92%);
+  color: inherit;
+  padding: 0 1px;
+}
+
+.katex { font-size: 1.04em; }
+.katex-display { margin: 0.4em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+
+/* calculator keycaps */
+.kbd {
+  @apply inline-flex items-center justify-center min-w-7 h-7 px-2 rounded-lg bg-white text-[12px] font-bold text-ink font-mono;
+  border: 2px solid var(--color-ink); box-shadow: 0 2px 0 0 var(--color-ink);
+}
+.kbd-fn { background: var(--color-sun); }
+.kbd-alpha { background: var(--color-teal-soft); }
+.kbd-todo { @apply border-dashed text-rose-700; background: var(--color-coral-soft); box-shadow: none; }
+
+.fade-in { animation: fadeIn .25s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #b9b3e8; border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
